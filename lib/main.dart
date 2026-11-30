@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'constants.dart';
 import 'screens/home_screen.dart';
@@ -13,10 +13,19 @@ class ConnectApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: appName,
-      theme: ThemeData(
+  debugShowCheckedModeBanner: false,
+  title: appName,
+
+  // Material localization setup
+  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+  supportedLocales: const [
+    Locale('en'),
+  ],
+
+  theme: ThemeData(
+    
         primaryColor: fbPrimary,
         scaffoldBackgroundColor: fbBackground,
         colorScheme: ColorScheme.fromSeed(

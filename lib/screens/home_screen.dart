@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../constants.dart';
 import '../models/post.dart';
 import '../widgets/post_card.dart';
@@ -8,18 +8,23 @@ class HomeScreen extends StatelessWidget {
 
   final List<Post> posts = const [
     Post(
-      name: 'Steve Rogers',
-      date: '2 hours ago',
-      description: 'I can do this all day! #AvengersAssemble',
-      likes: 120,
-    ),
+  name: 'Steve Rogers',
+  date: '2 hours ago',
+  description: 'I can do this all day! #AvengersAssemble',
+  avatarImage: 'assets/avatars/steve_rogers.jpeg',
+  likes: 120,
+),
+    
     Post(
-      name: 'Tony Stark',
-      date: 'November 26, 2026',
-      description: 'Just another day being Iron Man.',
-      likes: 3000,
-      hasImage: true,
-    ),
+  name: 'Tony Stark',
+  date: 'November 26, 2026',
+  description: 'Just another day being Iron Man.',
+  likes: 3000,
+  image: 'assets/images/tony_stark.jpeg',
+  avatarImage: 'assets/avatars/tony_avatar.jpg',
+  hasImage: true,
+),
+
     Post(
       name: 'Peter Parker',
       date: 'November 25, 2026',
@@ -44,13 +49,17 @@ class HomeScreen extends StatelessWidget {
       description: 'A quiet day with the family.',
       likes: 90,
     ),
+    
     Post(
-      name: 'Thor Odinson',
-      date: 'November 21, 2026',
-      description: 'Greetings from Asgard!',
-      likes: 800,
-      hasImage: true,
-    ),
+  name: 'Thor Odinson',
+  date: 'November 21, 2026',
+  description: 'Greetings from Asgard!',
+  likes: 800,
+  image: 'assets/images/thor.jpg',
+  avatarImage: 'assets/avatars/thor_avatar.jpg',
+  hasImage: true,
+),
+    
     Post(
       name: 'Wanda Maximoff',
       date: 'November 20, 2026',

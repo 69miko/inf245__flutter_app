@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../constants.dart';
 import '../models/post.dart';
 
@@ -38,17 +38,35 @@ class _PostCardState extends State<PostCard> {
             // User information
             Row(
               children: [
-                CircleAvatar(
-                  radius: 22,
-                  backgroundColor: fbSecondary,
-                  child: Text(
-                    initials,
-                    style: const TextStyle(
-                      color: fbPrimary,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+               CircleAvatar(
+  radius: 22,
+  backgroundColor: fbSecondary,
+  child: widget.post.avatarImage == null
+      ? Text(
+          initials,
+          style: const TextStyle(
+            color: fbPrimary,
+            fontWeight: FontWeight.bold,
+          ),
+        )
+      : ClipOval(
+          child: Image.asset(
+            widget.post.avatarImage!,
+            width: 44,
+            height: 44,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) {
+              return Text(
+                initials,
+                style: const TextStyle(
+                  color: fbPrimary,
+                  fontWeight: FontWeight.bold,
                 ),
+              );
+            },
+          ),
+        ),
+),
 
                 const SizedBox(width: 10),
 
@@ -125,19 +143,23 @@ if (widget.post.hasImage) ...[
               ),
             ],
           )
-        : Image.network(
-            widget.post.image!,
-            fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) {
-              return const Center(
-                child: Icon(
-                  Icons.broken_image_outlined,
-                  size: 50,
-                  color: fbPrimary,
-                ),
-              );
-            },
-          ),
+        
+        : Image.asset(
+    widget.post.image!,
+    width: double.infinity,
+    height: 180,
+    fit: BoxFit.cover,
+    errorBuilder: (context, error, stackTrace) {
+      return const Center(
+        child: Icon(
+          Icons.broken_image_outlined,
+          size: 50,
+          color: fbPrimary,
+        ),
+      );
+    },
+  ),
+
   ),
   const SizedBox(height: 15),
 ],
