@@ -18,6 +18,11 @@ class ConnectApp extends StatelessWidget {
   debugShowCheckedModeBanner: false,
   title: appName,
 
+  builder: (BuildContext context, Widget? child) {
+  // ignore: deprecated_member_use
+  return MaterialUiCompatibilityBridge(child: child!);
+},
+
   // Material localization setup
   localizationsDelegates: GlobalMaterialLocalizations.delegates,
   supportedLocales: const [
@@ -25,7 +30,7 @@ class ConnectApp extends StatelessWidget {
   ],
 
   theme: ThemeData(
-    
+
         primaryColor: fbPrimary,
         scaffoldBackgroundColor: fbBackground,
         colorScheme: ColorScheme.fromSeed(
