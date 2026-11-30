@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Connect Color Palette
 const Color fbPrimary = Color(0xFF662249);

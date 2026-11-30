@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../constants.dart';
 import '../models/notification.dart';
 
@@ -28,7 +28,7 @@ class NotificationCard extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 23,
-            backgroundColor: fbPrimary.withOpacity(0.15),
+            backgroundColor: fbPrimary.withValues(alpha: 0.15),
             child: const Icon(
               Icons.person_outline,
               color: fbPrimary,
