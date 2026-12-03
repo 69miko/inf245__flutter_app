@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'constants.dart';
 import 'screens/home_screen.dart';
 import 'screens/notification_screen.dart';
+import 'screens/profile_screen.dart';
 
 void main() {
   runApp(const ConnectApp());
@@ -104,87 +105,6 @@ class _MainNavigationScreenState
             label: 'Profile',
           ),
         ],
-      ),
-    );
-  }
-}
-
-// Profile Screen
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: fbBackground,
-
-      appBar: AppBar(
-        backgroundColor: fbWhite,
-        title: const Text(
-          'My Profile',
-          style: TextStyle(
-            color: fbPrimary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const CircleAvatar(
-              radius: 50,
-              backgroundColor: fbSecondary,
-              child: Icon(
-                Icons.person,
-                size: 55,
-                color: fbPrimary,
-              ),
-            ),
-
-            const SizedBox(height: 15),
-
-            const Text(
-              'Sample User',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                color: fbText,
-              ),
-            ),
-
-            const SizedBox(height: 5),
-
-            const Text(
-              'Welcome to Connect!',
-              style: TextStyle(
-                color: fbLightText,
-                fontSize: 14,
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 25,
-                vertical: 12,
-              ),
-              decoration: BoxDecoration(
-                color: fbSecondary,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: const Text(
-                'Member of Connect',
-                style: TextStyle(
-                  color: fbPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

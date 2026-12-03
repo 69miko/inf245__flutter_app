@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../constants.dart';
 import '../models/notification.dart';
-import '../widgets/notification_card.dart';
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -128,7 +128,7 @@ class NotificationScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 10),
         itemCount: notifications.length,
         itemBuilder: (context, index) {
-          return NotificationCard(
+          return CustomInfo(
             notification: notifications[index],
           );
         },

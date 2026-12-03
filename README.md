@@ -1,35 +1,40 @@
-# Connect
+# Connect – Flutter Social Media Application
 
-A new Flutter project.
+Connect is a Flutter-based social media application developed as part of a laboratory activity. It demonstrates the use of Flutter widgets, reusable components, screen navigation, and organized project structures.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Home Screen displaying social media posts.
+- Notification Screen displaying user notifications.
+- Profile Screen with customized user information.
+- Bottom Navigation Bar for navigating between screens.
+- Reusable widgets for posts, notifications, and buttons.
+- Interactive Follow and Appreciate buttons.
+- About section displaying user information.
+- Photos section displaying images using GridView.
 
-A few resources to get you started if this is your first Flutter project:
+## Profile Screen Enhancements
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+The Profile Screen was developed using Flutter widgets and reusable components.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-## Laboratory Discussion
+### Enhancement 1: Customize Profile Name
 
-### 1. How did you manage the posts and notifications efficiently?
+The default profile name was customized to **Zed Monterubio**. The profile also displays the description:
 
 We organized the posts and notifications using separate Dart model classes. The Post model stores information such as the user's name, date, description, likes, post image path, profile avatar image path, and whether the post contains an image. Meanwhile, the AppNotification model stores the user's name, notification message, time, and read status.
+BSIT-MWA Student | Future Web and Mobile Developer.
 
-We used ListView.builder to display the posts and notifications. This made the code more organized and allowed us to display multiple items without manually creating individual widgets for each entry. We also created separate card widgets for posts and notifications to make the code easier to manage.
+### Enhancement 2: Customize Followers and Following
 
-### 2. How did you accomplish the enhancements? What challenges did you encounter, and how did you address them?
+The profile displays the following information:
 
-We enhanced the application by adding ten sample social media posts and twenty notifications. We also created a notification screen, added a Bottom Navigation Bar for navigating between Home, Notifications, and Profile, and customized the application name to Connect.
+- Followers: 1.2K
+- Following: 350
 
 We also updated the AppBar titles and created our own color palette using deep plum, mauve, and light blush colors. We added actual post images using Flutter's Image widget and customized profile avatars using CircleAvatar. We used TextButton.icon for the Like and Reply buttons and IconButton for the Share button to maintain a consistent and organized interface.
+### Enhancement 3: Reuse PostCard Widget
 
-One of the challenges we encountered was resolving errors involving the Post class and its imports. We addressed this by checking the file structure and correcting the code in the model files. We also encountered difficulties when testing the application, but we were able to identify and fix the issues through the VS Code Problems panel and Flutter hot restart.
+The existing PostCard widget was reused in the Profile Screen to display the user's posts. This avoids duplicating code and maintains consistency between the Home and Profile Screens.
 
 Overall, this activity helped us understand how to organize Flutter applications using models, reusable widgets, and separate screens. It also allowed us to practice implementing navigation, displaying dynamic lists, and customizing the application's appearance.
 
@@ -42,3 +47,45 @@ To make the image display dynamic, we added an optional image property and a has
 We also used BoxFit.cover to properly fit the images within the post card and errorBuilder to display a fallback icon if an image cannot be loaded. This made the newsfeed more flexible because each post can have its own content, whether it includes an image or not.
 
 Additionally, we implemented profile avatars using CircleAvatar, ClipOval, and Image.asset(). We added an initials fallback for users without an assigned profile picture or when an avatar image cannot be loaded.
+### Enhancement 4: Create an About Tab
+
+An About tab was added to display the user's information, including:
+
+- Education
+- Location
+- Interests
+
+### Enhancement 5: Display Photos Using GridView
+
+A Photos tab was implemented using GridView.builder to display images in a three-column grid layout.
+
+## Reusable Widgets
+
+### CustomButton
+
+A reusable button component used for the Follow and Message buttons. It supports outlined and filled button styles and accepts customizable colors, labels, and onPressed functions.
+
+### CustomInfo
+
+The former NotificationCard widget was renamed to CustomInfo. It displays notification information, including the sender's name, message, time, and read status.
+
+### PostCard
+
+A reusable widget responsible for displaying social media posts, including user information, descriptions, images, appreciations, and interaction buttons.
+
+## Project Structure
+
+```text
+lib/
+│
+├── models/
+│   ├── notification.dart
+│   └── post.dart
+│
+├── screens/
+│   ├── home_screen.dart
+│   ├── notification_screen.dart
+│   └── profile_screen.dart
+│
+├── widgets/
+│   ├──

@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import '../constants.dart';
 import '../models/notification.dart';
 
-class NotificationCard extends StatelessWidget {
+class CustomInfo extends StatelessWidget {
   final AppNotification notification;
 
-  const NotificationCard({
+  const CustomInfo({
     super.key,
     required this.notification,
   });

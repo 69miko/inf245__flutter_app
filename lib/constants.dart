@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-// Connect Color Palette
 const Color fbPrimary = Color(0xFF662249);
 const Color fbSecondary = Color(0xFFF0E4EC);
 const Color fbBackground = Color(0xFFFAF5F8);
