@@ -8,19 +8,22 @@ class NotificationScreen extends StatelessWidget {
 
   final List<AppNotification> notifications = const [
     AppNotification(
-      name: 'Alex Morgan',
-      message: 'appreciated your recent post.',
-      time: '2 minutes ago',
-    ),
+  name: 'Alex Morgan',
+  message: 'appreciated your recent post.',
+  time: '2 minutes ago',
+image: 'assets/avatars/steve_rogers.jpeg',
+),
     AppNotification(
       name: 'Samantha Lee',
       message: 'mentioned you in a comment.',
       time: '15 minutes ago',
+      image: 'assets/avatars/tony_avatar.jpg',
     ),
     AppNotification(
       name: 'Daniel Cruz',
       message: 'started following your profile.',
       time: '1 hour ago',
+      image: 'assets/avatars/thor_avatar.jpg',
     ),
     AppNotification(
       name: 'Jessica Tan',

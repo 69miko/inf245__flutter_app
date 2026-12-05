@@ -26,14 +26,19 @@ class CustomInfo extends StatelessWidget {
       ),
       child: Row(
         children: [
-          CircleAvatar(
-            radius: 23,
-            backgroundColor: fbPrimary.withValues(alpha: 0.15),
-            child: const Icon(
-              Icons.person_outline,
-              color: fbPrimary,
-            ),
-          ),
+CircleAvatar(
+  radius: 23,
+  backgroundColor: fbPrimary.withValues(alpha: 0.15),
+  backgroundImage: notification.image != null
+      ? AssetImage(notification.image!)
+      : null,
+  child: notification.image == null
+      ? const Icon(
+          Icons.person_outline,
+          color: fbPrimary,
+        )
+      : null,
+),
 
           const SizedBox(width: 12),
 

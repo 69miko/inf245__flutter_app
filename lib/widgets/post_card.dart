@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../constants.dart';
 import '../models/post.dart';
+import '../screens/detail_screen.dart';
 
 class PostCard extends StatefulWidget {
   final Post post;
@@ -22,13 +23,16 @@ class _PostCardState extends State<PostCard> {
         .take(2)
         .join();
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 15),
-      decoration: BoxDecoration(
-        color: fbWhite,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: fbBorder),
+   return GestureDetector(
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(post: widget.post),
       ),
+    );
+  },
+  child: Container(
       child: Padding(
         padding: const EdgeInsets.all(15),
         child: Column(
@@ -240,6 +244,7 @@ if (widget.post.hasImage) ...[
           ],
         ),
       ),
-    );
+    ), // Container
+   ); // GestureDetector
   }
 }
